@@ -1,6 +1,7 @@
 #include "robot_info_class.cpp"
 #include "robotinfo_msgs/RobotInfo10Fields.h"
 #include <ros/ros.h>
+#include "hydraulic_system_monitor.cpp"
 
 // #include "ros/node_handle.h"
 
@@ -11,6 +12,7 @@ using namespace std;
 class AGVRobotInfo : public RobotInfo {
     private:
         string maximum_payload;
+        HydraulicSystemMonitor monitor;
 
     public:
         AGVRobotInfo(){}
@@ -31,10 +33,12 @@ class AGVRobotInfo : public RobotInfo {
             // Add the AGV-specific data
             msg.data_field_05 = maximum_payload;
             
-            // Leave remaining fields empty
-            msg.data_field_06 = "";
-            msg.data_field_07 = "";
-            msg.data_field_08 = "";
+            // Hydraulic System Monitor Variables
+            msg.data_field_06 = monitor.getHydraulicOilTemperature();
+            msg.data_field_07 = monitor.getHydraulicOilTankFillLevel();
+            msg.data_field_08 = monitor.getHydraulicOilPressure();
+
+            //Leaving Empty
             msg.data_field_09 = "";
             msg.data_field_10 = "";
             
